@@ -1,6 +1,6 @@
 Name:      hunspell
 Summary:   A spell checker and morphological analyzer library
-Version:   1.7.1
+Version:   1.7.3
 Release:   1
 Source0:   %{name}-%{version}.tar.bz2
 URL:       https://github.com/sailfishos/hunspell
@@ -57,28 +57,22 @@ autoreconf -vfi
 
 
 %install
-%{__rm} -rf %{buildroot}
 %{__make} install DESTDIR=%{buildroot}
 
 mkdir -p %{buildroot}%{_docdir}/%{name}-%{version}
 install -m0644 -t %{buildroot}%{_docdir}/%{name}-%{version} \
         README README.md AUTHORS THANKS
 
-%clean
-%{__rm} -rf %{buildroot}
-
 %post -p /sbin/ldconfig
 
 %postun -p /sbin/ldconfig
 
 %files 
-%defattr(-,root,root,-)
 %license COPYING COPYING.LESSER COPYING.MPL
 %{_libdir}/*.so.*
 %{_bindir}/hunspell
 
 %files devel
-%defattr(-,root,root,-)
 %license license.hunspell license.myspell
 %{_includedir}/%{name}
 %{_libdir}/*.so
@@ -100,7 +94,6 @@ install -m0644 -t %{buildroot}%{_docdir}/%{name}-%{version} \
 %{_bindir}/wordforms
 
 %files doc
-%defattr(-,root,root,-)
 %{_mandir}/man*/h*.*
 %exclude %{_mandir}/hu/man1/hunspell.1.gz
 %{_docdir}/%{name}-%{version}
